@@ -24,5 +24,6 @@ public class TestInstanceInfoApi extends TestApi {
         actual.getNoteCount();
         actual.getAttachmentCount();
         actual.getParameterCount();
+        actual.getLocked();
     }
 }

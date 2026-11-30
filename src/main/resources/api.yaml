@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '584'
+  version: '585'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -31069,6 +31069,10 @@ components:
           type: integer
           readOnly: true
           description: Number of parameters associated with this instance
+        locked:
+          type: boolean
+          readOnly: true
+          nullable: true
       required:
       - attachment_count
       - note_count
