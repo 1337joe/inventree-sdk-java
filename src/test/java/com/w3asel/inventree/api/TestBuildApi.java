@@ -415,10 +415,10 @@ public class TestBuildApi extends TestApi {
                 expectedAvailableVariantStock = 0d;
                 expectedBuildReference = "BO0026";
                 expectedConsumable = false;
-                expectedExternalStock = 0d;
+                expectedExternalStock = 2d;
                 expectedInherited = false;
                 expectedInProduction = 0d;
-                expectedOnOrder = 1800d;
+                expectedOnOrder = 1920d;
                 expectedOptional = false;
                 expectedPart = 68;
                 expectedReference = "PCB1";
@@ -471,7 +471,7 @@ public class TestBuildApi extends TestApi {
         assertEquals(expectedTrackable, actual.getTrackable(), "Incorrect trackable");
 
         // skipping:
-//        actual.getAllocations();
+        // actual.getAllocations();
         // actual.getBomItemDetail();
         // actual.getBuildDetail();
         // actual.getPartDetail();

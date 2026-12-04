@@ -75,6 +75,9 @@ public class TestAuditApi extends TestApi {
         if (expectedElement.isJsonNull()) {
             assertNull(actualObject, field + ": Expected null object");
             return;
+        } else if (actualObject == null) {
+            assertEquals(0, expectedElement.getAsJsonObject().size(), field + ": Expected empty object");
+            return;
         }
 
         JsonObject expected = expectedElement.getAsJsonObject();
@@ -135,10 +138,9 @@ public class TestAuditApi extends TestApi {
         JsonElement expectedAdditionalDataValue = fields.get("additional_data");
         if (!expectedAdditionalDataValue.isJsonNull()) {
             JsonObject expectedAdditionalData = expectedAdditionalDataValue.getAsJsonObject();
+
             @SuppressWarnings("unchecked")
             Map<String, Object> actualAdditionalData = (Map<String, Object>) actual.getAdditionalData();
-
-            assertObjectEquals("additional_data", expectedAdditionalData, actualAdditionalData, "deltas");
 
             if (expectedAdditionalData.has("deltas")) {
                 assertObjectEquals("deltas", expectedAdditionalData.get("deltas"), actual.getDeltas());
@@ -161,9 +163,13 @@ public class TestAuditApi extends TestApi {
                         }
                     }
                 }
+
+                expectedAdditionalData.remove("deltas");
             } else {
                 assertNull(actual.getDeltas(), "Expected null deltas");
             }
+
+            assertObjectEquals("additional_data", expectedAdditionalData, actualAdditionalData, "deltas");
 
             // TODO: other types of additional data?
 

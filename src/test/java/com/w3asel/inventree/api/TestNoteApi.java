@@ -3,8 +3,8 @@ package com.w3asel.inventree.api;
 import static com.w3asel.inventree.InventreeDemoDataset.assertFieldEquals;
 import static com.w3asel.inventree.InventreeDemoDataset.assertNullableFieldEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.w3asel.inventree.InventreeDemoDataset;
 import com.w3asel.inventree.InventreeDemoDataset.Model;
@@ -37,7 +37,7 @@ public class TestNoteApi extends TestApi {
         api.noteCreate(null);
         api.noteDestroy(null);
         api.noteImageCreate(null);
-//        api.noteImageList(null, null, null, null, null, null, null, null);
+        // api.noteImageList(null, null, null, null, null, null, null, null);
         // api.noteList(null, null, null, null, null, null, null, null);
         api.notePartialUpdate(null, null);
         // api.noteRetrieve(null);
@@ -98,7 +98,12 @@ public class TestNoteApi extends TestApi {
         assertFieldEquals("template", fields, actual.getTemplate());
         assertFieldEquals("title", fields, actual.getTitle());
         assertNullableFieldEquals(OffsetDateTime.class, "updated", fields, actual.getUpdated());
-        assertNullableFieldEquals(Integer.class, "updated_by", fields, actual.getUpdatedBy());
+
+        if (fields.get("updated_by").isJsonNull()) {
+            assertNull(actual.getUpdatedBy(), "Expected null updated_by");
+        } else {
+            assertFieldEquals("updated_by", fields, actual.getUpdatedByDetail().getUsername());
+        }
 
         // not directly available in demo dataset:
         // actual.getModelType();

@@ -227,7 +227,7 @@ public class TestStockApi extends TestApi {
         assertFieldEquals("part", fields, actual.getPart());
         assertFieldEquals("supplier_part", fields, actual.getSupplierPart());
         assertFieldEquals("location", fields, actual.getLocation());
-        assertFieldEquals("packaging", fields, actual.getPackaging());
+        assertNullableFieldEquals(String.class, "packaging", fields, actual.getPackaging());
         assertNullableFieldEquals(Integer.class, "belongs_to", fields, actual.getBelongsTo());
         assertNullableFieldEquals(Integer.class, "customer", fields, actual.getCustomer());
         assertNullableFieldEquals(String.class, "serial", fields, actual.getSerial());
