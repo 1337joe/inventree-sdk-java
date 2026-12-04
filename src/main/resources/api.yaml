@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '585'
+  version: '586'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -2328,7 +2328,6 @@ paths:
       - cookieAuth: []
       - oauth2:
         - r:change:bom
-        - r:change:build
       responses:
         '200':
           content:
@@ -2364,7 +2363,6 @@ paths:
       - cookieAuth: []
       - oauth2:
         - r:change:bom
-        - r:change:build
       responses:
         '200':
           content:
@@ -3014,7 +3012,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '201':
           content:
@@ -3054,7 +3052,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '200':
           content:
@@ -3090,7 +3088,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '201':
           content:
@@ -3128,7 +3126,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '200':
           content:
@@ -3168,7 +3166,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '200':
           content:
@@ -3245,7 +3243,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:delete:build
       responses:
         '200':
           content:
@@ -3281,7 +3279,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '201':
           content:
@@ -3306,7 +3304,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '201':
           description: No response body
@@ -3327,7 +3325,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '201':
           description: No response body
@@ -3360,7 +3358,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '200':
           content:
@@ -3401,7 +3399,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
+        - r:change:build
       responses:
         '201':
           content:
@@ -11751,7 +11749,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:return_order
+        - r:change:return_order
       responses:
         '201':
           description: No response body
@@ -11772,7 +11770,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:return_order
+        - r:change:return_order
       responses:
         '201':
           description: No response body
@@ -11793,7 +11791,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:return_order
+        - r:change:return_order
       responses:
         '201':
           description: No response body
@@ -11814,7 +11812,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:return_order
+        - r:change:return_order
       responses:
         '201':
           description: No response body
@@ -11847,7 +11845,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:return_order
+        - r:change:return_order
       responses:
         '201':
           content:
@@ -13203,7 +13201,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '201':
           content:
@@ -13241,7 +13239,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '201':
           content:
@@ -13278,7 +13276,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '200':
           content:
@@ -13303,7 +13301,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '201':
           description: No response body
@@ -13335,7 +13333,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '201':
           content:
@@ -13360,7 +13358,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '201':
           description: No response body
@@ -13381,7 +13379,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:sales_order
+        - r:change:sales_order
       responses:
         '201':
           description: No response body
@@ -14660,7 +14658,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:transfer_order
+        - r:change:transfer_order
       responses:
         '201':
           content:
@@ -14698,7 +14696,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:transfer_order
+        - r:change:transfer_order
       responses:
         '201':
           content:
@@ -14723,7 +14721,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:transfer_order
+        - r:change:transfer_order
       responses:
         '201':
           description: No response body
@@ -14755,7 +14753,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:transfer_order
+        - r:change:transfer_order
       responses:
         '201':
           content:
@@ -14780,7 +14778,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:transfer_order
+        - r:change:transfer_order
       responses:
         '201':
           description: No response body
@@ -14801,7 +14799,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:transfer_order
+        - r:change:transfer_order
       responses:
         '201':
           description: No response body
@@ -21436,8 +21434,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -21468,8 +21465,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -21500,8 +21496,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -21532,8 +21527,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -22225,8 +22219,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -22257,8 +22250,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -22294,8 +22286,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
@@ -22650,8 +22641,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - r:add:build
-        - r:add:stock
+        - r:change:stock
       responses:
         '201':
           content:
