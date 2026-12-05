@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '591'
+  version: '592'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -20685,6 +20685,16 @@ paths:
           - MPN
           - -MPN
       - in: query
+        name: owned_by_me
+        schema:
+          type: boolean
+        description: Filter by stock owned by the current user (or their groups)
+      - in: query
+        name: owner
+        schema:
+          type: integer
+        description: Filter by owner (including owners inherited from the location)
+      - in: query
         name: parent
         schema:
           type: integer
@@ -21555,6 +21565,16 @@ paths:
           - -tree_id
           - lft
           - -lft
+      - in: query
+        name: owned_by_me
+        schema:
+          type: boolean
+        description: Filter by locations owned by the current user (or their groups)
+      - in: query
+        name: owner
+        schema:
+          type: integer
+        description: Filter by owner (including owners inherited from parent locations)
       - in: query
         name: parent
         schema:
@@ -31228,6 +31248,12 @@ components:
           type: integer
           nullable: true
           description: Select Owner
+        effective_owner:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: Owner of this location, or the owner inherited from a parent
+            location
         icon:
           type: string
           readOnly: true
@@ -36846,6 +36872,12 @@ components:
           type: integer
           nullable: true
           description: Select Owner
+        effective_owner:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: Owner of this location, or the owner inherited from a parent
+            location
         icon:
           type: string
           readOnly: true
@@ -40119,6 +40151,11 @@ components:
           type: integer
           nullable: true
           description: Select Owner
+        effective_owner:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: Owner of this stock item, or the owner inherited from its location
         packaging:
           type: string
           nullable: true
@@ -44403,6 +44440,11 @@ components:
           type: integer
           nullable: true
           description: Select Owner
+        effective_owner:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: Owner of this stock item, or the owner inherited from its location
         packaging:
           type: string
           nullable: true
