@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '590'
+  version: '591'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -7618,32 +7618,7 @@ paths:
         name: model_type
         schema:
           type: string
-          enum:
-          - build
-          - buildline
-          - company
-          - part
-          - purchaseorder
-          - returnorder
-          - salesorder
-          - salesordershipment
-          - stockitem
-          - stocklocation
-          - transferorder
-        description: |-
-          Model Type
-
-          * `build` - Build Order
-          * `buildline` - Build Order Line Item
-          * `company` - Company
-          * `purchaseorder` - Purchase Order
-          * `returnorder` - Return Order
-          * `salesorder` - Sales Order
-          * `salesordershipment` - Sales Order Shipment
-          * `transferorder` - Transfer Order
-          * `part` - Part
-          * `stockitem` - Stock Item
-          * `stocklocation` - Stock Location
+        description: Model Type
       - name: offset
         required: false
         in: query
@@ -19444,32 +19419,7 @@ paths:
         name: model_type
         schema:
           type: string
-          enum:
-          - build
-          - buildline
-          - company
-          - part
-          - purchaseorder
-          - returnorder
-          - salesorder
-          - salesordershipment
-          - stockitem
-          - stocklocation
-          - transferorder
-        description: |-
-          Model Type
-
-          * `build` - Build Order
-          * `buildline` - Build Order Line Item
-          * `company` - Company
-          * `purchaseorder` - Purchase Order
-          * `returnorder` - Return Order
-          * `salesorder` - Sales Order
-          * `salesordershipment` - Sales Order Shipment
-          * `transferorder` - Transfer Order
-          * `part` - Part
-          * `stockitem` - Stock Item
-          * `stocklocation` - Stock Location
+        description: Model Type
       - name: offset
         required: false
         in: query
