@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '587'
+  version: '588'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -27932,7 +27932,9 @@ components:
           nullable: true
           description: Sales order shipment to allocate items against
         quantity:
-          type: integer
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,5})?$
           description: Quantity to allocate
       required:
       - barcode
