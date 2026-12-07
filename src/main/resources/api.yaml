@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '592'
+  version: '593'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -30899,6 +30899,29 @@ components:
         default_locale:
           type: string
           readOnly: true
+        default_regional_locale:
+          type: string
+          readOnly: true
+        regional_locale_info:
+          type: object
+          description: Return calendar conventions for the default regional locale.
+          properties:
+            code:
+              type: string
+            first_day:
+              type: integer
+            weekend_days:
+              type: array
+              items:
+                type: integer
+            minimal_days:
+              type: integer
+          required:
+          - code
+          - first_day
+          - minimal_days
+          - weekend_days
+          readOnly: true
         customize:
           allOf:
           - $ref: '#/components/schemas/Customize'
@@ -30935,6 +30958,7 @@ components:
       - database
       - debug_mode
       - default_locale
+      - default_regional_locale
       - django_admin
       - docker_mode
       - email_configured
@@ -30943,6 +30967,7 @@ components:
       - platform
       - plugins_enabled
       - plugins_install_disabled
+      - regional_locale_info
       - server
       - settings
       - system_health
@@ -40988,6 +41013,32 @@ components:
           nullable: true
           description: Preferred language for the user
           maxLength: 10
+        regional_locale:
+          type: string
+          nullable: true
+          description: Locale for dates, numbers and currency, e.g. en-NL. Leave blank
+            to use the system default.
+          maxLength: 35
+        regional_locale_info:
+          type: object
+          description: Return the resolved preference and its calendar conventions.
+          properties:
+            code:
+              type: string
+            first_day:
+              type: integer
+            weekend_days:
+              type: array
+              items:
+                type: integer
+            minimal_days:
+              type: integer
+          required:
+          - code
+          - first_day
+          - minimal_days
+          - weekend_days
+          readOnly: true
         theme:
           nullable: true
           description: Settings for the web UI as JSON - do not edit manually!
@@ -45933,6 +45984,32 @@ components:
           nullable: true
           description: Preferred language for the user
           maxLength: 10
+        regional_locale:
+          type: string
+          nullable: true
+          description: Locale for dates, numbers and currency, e.g. en-NL. Leave blank
+            to use the system default.
+          maxLength: 35
+        regional_locale_info:
+          type: object
+          description: Return the resolved preference and its calendar conventions.
+          properties:
+            code:
+              type: string
+            first_day:
+              type: integer
+            weekend_days:
+              type: array
+              items:
+                type: integer
+            minimal_days:
+              type: integer
+          required:
+          - code
+          - first_day
+          - minimal_days
+          - weekend_days
+          readOnly: true
         theme:
           nullable: true
           description: Settings for the web UI as JSON - do not edit manually!
@@ -45988,6 +46065,8 @@ components:
           type: integer
           nullable: true
           description: Primary group for the user
+      required:
+      - regional_locale_info
     UserSetPassword:
       type: object
       description: Serializer for setting a password for a user.
