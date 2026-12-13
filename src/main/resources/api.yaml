@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '594'
+  version: '595'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -20556,6 +20556,11 @@ paths:
           type: boolean
         description: Has installed items
       - in: query
+        name: has_project_code
+        schema:
+          type: boolean
+        description: Has Project Code
+      - in: query
         name: has_purchase_price
         schema:
           type: boolean
@@ -20660,6 +20665,8 @@ paths:
           - -part__name
           - part__IPN
           - -part__IPN
+          - project_code
+          - -project_code
           - updated
           - -updated
           - purchase_price
@@ -20719,6 +20726,16 @@ paths:
           type: boolean
           default: false
       - in: query
+        name: project_code
+        schema:
+          type: integer
+        description: Project Code
+      - in: query
+        name: project_code_detail
+        schema:
+          type: boolean
+          default: true
+      - in: query
         name: purchase_order
         schema:
           type: integer
@@ -20735,9 +20752,9 @@ paths:
         required: false
         in: query
         description: 'A search term. Searched fields: batch, location__name, part__IPN,
-          part__description, part__name, serial, supplier_part__SKU, supplier_part__manufacturer_part__MPN,
-          supplier_part__manufacturer_part__manufacturer__name, supplier_part__supplier__name,
-          tags__name, tags__slug.'
+          part__description, part__name, project_code__code, serial, supplier_part__SKU,
+          supplier_part__manufacturer_part__MPN, supplier_part__manufacturer_part__manufacturer__name,
+          supplier_part__supplier__name, tags__name, tags__slug.'
         schema:
           type: string
       - in: query
@@ -21022,6 +21039,11 @@ paths:
         schema:
           type: boolean
           default: false
+      - in: query
+        name: project_code_detail
+        schema:
+          type: boolean
+          default: true
       - in: query
         name: supplier_part_detail
         schema:
@@ -40192,6 +40214,10 @@ components:
           nullable: true
           title: Parent Item
           description: Parent stock item
+        project_code:
+          type: integer
+          nullable: true
+          description: Project code for this stock item
         purchase_order:
           type: integer
           nullable: true
@@ -40349,6 +40375,15 @@ components:
           readOnly: true
           nullable: true
           title: Part
+        project_code_detail:
+          allOf:
+          - $ref: '#/components/schemas/ProjectCode'
+          readOnly: true
+          nullable: true
+        project_code_label:
+          type: string
+          readOnly: true
+          nullable: true
         supplier_part_detail:
           allOf:
           - $ref: '#/components/schemas/SupplierPart'
@@ -42224,6 +42259,10 @@ components:
           default: ''
           description: Additional note for incoming stock items
           maxLength: 512
+        project_code:
+          type: integer
+          nullable: true
+          description: Select project code for incoming stock items
         barcode:
           type: string
           nullable: true
@@ -42251,6 +42290,11 @@ components:
           description: Enter batch code for incoming stock items - applied to any
             line item which does not specify its own batch code
           maxLength: 100
+        project_code:
+          type: integer
+          nullable: true
+          description: Select project code for incoming stock items - applied to any
+            line item which does not specify its own project code
       required:
       - items
     ReferenceStatusEnum:
@@ -44507,6 +44551,10 @@ components:
           nullable: true
           title: Parent Item
           description: Parent stock item
+        project_code:
+          type: integer
+          nullable: true
+          description: Project code for this stock item
         purchase_order:
           type: integer
           nullable: true
@@ -44664,6 +44712,15 @@ components:
           readOnly: true
           nullable: true
           title: Part
+        project_code_detail:
+          allOf:
+          - $ref: '#/components/schemas/ProjectCode'
+          readOnly: true
+          nullable: true
+        project_code_label:
+          type: string
+          readOnly: true
+          nullable: true
         supplier_part_detail:
           allOf:
           - $ref: '#/components/schemas/SupplierPart'

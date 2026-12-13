@@ -177,7 +177,8 @@ public class TestStockApi extends TestApi {
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null, null, null, null, null, null).getCount();
+                null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null)
+                .getCount();
 
         List<StockItem> createResultList = new ArrayList<>();
         try {
@@ -190,8 +191,7 @@ public class TestStockApi extends TestApi {
                     null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
                     null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
                     null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                    null)
-                    .getCount();
+                    null, null, null, null).getCount();
             assertEquals(2, createdCount - initialCount, "Expected two more items");
 
             StockItem createResult = createResultList.get(0);
@@ -211,7 +211,7 @@ public class TestStockApi extends TestApi {
                         null, null, null, null, null, null, null, null, null, null, null, null,
                         null, null, null, null, null, null, null, null, null, null, null, null,
                         null, null, null, null, null, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null)
+                        null, null, null, null, null, null, null, null, null, null)
                 .getCount();
 
         assertEquals(initialCount, finalCount, "Expected to return to initial count after destroy");
@@ -268,6 +268,9 @@ public class TestStockApi extends TestApi {
         // actual.getLocationPath();
         // actual.getMPN();
         // actual.getPartDetail();
+        // actual.getProjectCode();
+        // actual.getProjectCodeDetail();
+        // actual.getProjectCodeLabel();
         // actual.getPurchaseOrderReference();
         // actual.getSalesOrderReference();
         // actual.getSKU();
@@ -303,8 +306,9 @@ public class TestStockApi extends TestApi {
         PaginatedStockItemList actual = api.stockList(limit, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                null, offset, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+                null, null, offset, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+                null, null);
         assertEquals(expectedList.size(), actual.getCount(), "Incorrect total stock item count");
         List<StockItem> actualList = actual.getResults();
 
@@ -326,7 +330,7 @@ public class TestStockApi extends TestApi {
     @ParameterizedTest
     @CsvSource({"2", "220"})
     void stockRetrieve(int pk) throws ApiException {
-        StockItem actual = api.stockRetrieve(pk, null, null, null, null, null, null);
+        StockItem actual = api.stockRetrieve(pk, null, null, null, null, null, null, null);
         JsonObject expected = InventreeDemoDataset.getObjects(Model.STOCK_ITEM, pk).get(0);
         assertStockItemEquals(expected, actual);
 
