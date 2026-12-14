@@ -48,8 +48,8 @@ public class TestContenttypeApi extends TestApi {
         ContentType expected;
         switch (model) {
             case "stockitem":
-                expected = new ContentType(actual.getPk(), "stock", "stockitem",
-                        "Stock | Stock Item", false, List.of());
+                expected = new ContentType(actual.getPk(), "stock", "stockitem", "Stock | Stock Item", false, List.of(),
+                        null, null);
                 break;
             default:
                 fail("Unspecified expected value");

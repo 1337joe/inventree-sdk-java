@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '596'
+  version: '597'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -29658,6 +29658,17 @@ components:
             type: string
           description: Return the list of generic features supported by this model
             type.
+          readOnly: true
+        role:
+          type: string
+          nullable: true
+          description: Return the feature-toggled role which owns this model, if any.
+          readOnly: true
+        feature_setting:
+          type: string
+          nullable: true
+          description: Return the global setting which switches this model's module
+            on/off.
           readOnly: true
       required:
       - app_label
