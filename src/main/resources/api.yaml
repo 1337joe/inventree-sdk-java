@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '597'
+  version: '598'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -27592,6 +27592,10 @@ components:
           type: string
           nullable: true
           description: Related model (for FK fields)
+        status_class:
+          type: string
+          nullable: true
+          description: Status code class name (for status fields)
         operation:
           type: string
           nullable: true
@@ -27613,11 +27617,13 @@ components:
       - value
       - fk
       - m2m
+      - status
       type: string
       description: |-
         * `value` - value
         * `fk` - fk
         * `m2m` - m2m
+        * `status` - status
     AuditLogEntry:
       type: object
       description: Serializer for the AuditLogEntry model (read-only).
@@ -27666,6 +27672,9 @@ components:
           nullable: true
           description: Notes associated with this entry
         deltas:
+          nullable: true
+          readOnly: true
+        context:
           nullable: true
           readOnly: true
         model_type:
