@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '595'
+  version: '596'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -28508,8 +28508,10 @@ components:
       - stock_item
     BuildAutoAllocation:
       type: object
-      description: DRF serializer for auto allocating stock items against a build
-        order.
+      description: |-
+        DRF serializer for auto allocating stock items against a build order.
+
+        Extends the common allocation options (BuildAllocationOptionsSerializer).
       properties:
         location:
           type: integer
@@ -28535,16 +28537,6 @@ components:
           type: boolean
           default: false
           description: Allocate optional BOM items to build order
-        item_type:
-          allOf:
-          - $ref: '#/components/schemas/ItemTypeEnum'
-          default: untracked
-          description: |-
-            Select item type to auto-allocate
-
-            * `all` - All Items
-            * `untracked` - Untracked Items
-            * `tracked` - Tracked Items
         stock_sort_by:
           allOf:
           - $ref: '#/components/schemas/StockSortByEnum'
@@ -28558,6 +28550,16 @@ components:
             * `quantity` - Smallest quantity first
             * `-quantity` - Largest quantity first
             * `expiry_date` - Soonest expiry date first
+        item_type:
+          allOf:
+          - $ref: '#/components/schemas/ItemTypeEnum'
+          default: untracked
+          description: |-
+            Select item type to auto-allocate
+
+            * `all` - All Items
+            * `untracked` - Untracked Items
+            * `tracked` - Tracked Items
         build_lines:
           type: array
           items:
@@ -28565,6 +28567,14 @@ components:
             title: Build Lines
           description: Limit allocation to these build lines (leave blank to allocate
             all lines)
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,5})?$
+          nullable: true
+          title: Build Quantity
+          description: Allocate stock for this number of additional build outputs
+            (leave blank to fully allocate)
     BuildBrief:
       type: object
       description: Serialize build identity and status for related-object detail fields.
@@ -28945,6 +28955,55 @@ components:
           title: Build Output
       required:
       - output
+    BuildOutputAllocationOptions:
+      type: object
+      description: |-
+        Allocation options used when auto-allocating stock on build output completion.
+
+        Extends the common allocation options with the ability to over-allocate stock.
+      properties:
+        location:
+          type: integer
+          nullable: true
+          title: Source Location
+          description: Stock location where parts are to be sourced (leave blank to
+            take from any location)
+        exclude_location:
+          type: integer
+          nullable: true
+          description: Exclude stock items from this selected location
+        interchangeable:
+          type: boolean
+          default: false
+          title: Interchangeable Stock
+          description: Stock items in multiple locations can be used interchangeably
+        substitutes:
+          type: boolean
+          default: true
+          title: Substitute Stock
+          description: Allow allocation of substitute parts
+        optional_items:
+          type: boolean
+          default: false
+          description: Allocate optional BOM items to build order
+        stock_sort_by:
+          allOf:
+          - $ref: '#/components/schemas/StockSortByEnum'
+          default: updated
+          title: Stock Priority
+          description: |-
+            Preferred order in which matching stock items are consumed
+
+            * `updated` - Oldest stock first (FIFO)
+            * `-updated` - Newest stock first (LIFO)
+            * `quantity` - Smallest quantity first
+            * `-quantity` - Largest quantity first
+            * `expiry_date` - Soonest expiry date first
+        allow_over_allocation:
+          type: boolean
+          default: false
+          description: Allocate stock for the completed quantity, even if this exceeds
+            the required quantity for the build order
     BuildOutputComplete:
       type: object
       description: DRF serializer for completing one or more build outputs.
@@ -28990,6 +29049,19 @@ components:
         notes:
           type: string
           maxLength: 512
+        auto_allocate_stock:
+          type: boolean
+          default: false
+          description: 'Automatically allocate untracked stock to this build for the
+            completed quantity. Warning: this allocates additional stock, and may
+            result in over-allocation if stock has already been allocated for these
+            outputs'
+        allocation_options:
+          allOf:
+          - $ref: '#/components/schemas/BuildOutputAllocationOptions'
+          nullable: true
+          description: Options for auto-allocating stock (only used if 'auto_allocate_stock'
+            is set)
       required:
       - location
       - outputs
