@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '598'
+  version: '599'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -24765,6 +24765,9 @@ paths:
         in. For example, in case `ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION` is set to
         `False`, a 401 is returned when verifying as part of login/signup.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.VerifyEmail'
       responses:
@@ -24799,6 +24802,9 @@ paths:
         Requests a new email verification code.
         Requires `ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND = True`.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.StatusOK'
@@ -24822,6 +24828,9 @@ paths:
         of 401 does not imply failure. It merely indicates that the phone number
         verification was successful, yet, the user is still not signed in.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.VerifyPhone'
       responses:
@@ -24853,6 +24862,9 @@ paths:
         Requests a new phone number verification code.
         Requires `ACCOUNT_PHONE_VERIFICATION_SUPPORTS_RESEND = True`.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.StatusOK'
@@ -24879,6 +24891,9 @@ paths:
         with ID `reauthenticate`, which allows for the user to input the
         password. This is the endpoint related towards that flow.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.Reauthenticate'
       responses:
@@ -24893,7 +24908,104 @@ paths:
               examples:
                 invalid_email:
                   $ref: '#/components/examples/allauth.IncorrectPassword'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
       operationId: allauth_auth_reauthenticate_post
+  /api/auth/v1/auth/reauthenticate/code/request:
+    post:
+      tags:
+      - 'Authentication: Account'
+      summary: Request a reauthentication code
+      description: |
+        Send a reauthentication code to one of the verified email addresses or
+        the verified phone number listed on the `reauthenticate_by_code` flow.
+      parameters: []
+      security:
+      - SessionToken: []
+      - {}
+      requestBody:
+        $ref: '#/components/requestBodies/allauth.RequestReauthenticationCode'
+      responses:
+        '200':
+          $ref: '#/components/responses/allauth.StatusOK'
+        '400':
+          description: An input error occurred.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/allauth.ErrorResponse'
+        '401':
+          $ref: '#/components/responses/allauth.Authentication'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
+        '429':
+          $ref: '#/components/responses/allauth.TooManyRequests'
+      operationId: allauth_auth_reauthenticate_code_request_post
+  /api/auth/v1/auth/reauthenticate/code/confirm:
+    post:
+      tags:
+      - 'Authentication: Account'
+      summary: Confirm a reauthentication code
+      description: |
+        Complete the pending `reauthenticate_by_code` flow using the code sent
+        to the selected email address or phone number.
+      parameters: []
+      security:
+      - SessionToken: []
+      - {}
+      requestBody:
+        $ref: '#/components/requestBodies/allauth.ConfirmLoginCode'
+      responses:
+        '200':
+          $ref: '#/components/responses/allauth.AuthenticatedByCode'
+        '400':
+          description: An input error occurred.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/allauth.ErrorResponse'
+        '401':
+          $ref: '#/components/responses/allauth.Authentication'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
+        '409':
+          description: |
+            Conflict. The reauthentication by code flow is not pending.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/allauth.ConflictResponse'
+      operationId: allauth_auth_reauthenticate_code_confirm_post
+  /api/auth/v1/auth/reauthenticate/code/resend:
+    post:
+      tags:
+      - 'Authentication: Account'
+      summary: Resend a reauthentication code
+      description: |
+        Send a new code for the pending `reauthenticate_by_code` flow.
+        Requires `ACCOUNT_LOGIN_BY_CODE_SUPPORTS_RESEND` to be enabled.
+      parameters: []
+      security:
+      - SessionToken: []
+      - {}
+      responses:
+        '200':
+          $ref: '#/components/responses/allauth.StatusOK'
+        '401':
+          $ref: '#/components/responses/allauth.Authentication'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
+        '409':
+          description: |
+            Conflict. The reauthentication by code flow is not pending or can
+            no longer be resent.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/allauth.ConflictResponse'
+        '429':
+          $ref: '#/components/responses/allauth.TooManyRequests'
+      operationId: allauth_auth_reauthenticate_code_resend_post
   /api/auth/v1/auth/password/request:
     post:
       summary: Request password
@@ -25036,6 +25148,9 @@ paths:
         app receives an access and/or ID token, it can hand over these tokens
         via this endpoint to authenticate on the server.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.ProviderToken'
       responses:
@@ -25151,6 +25266,9 @@ paths:
         flows has ID `mfa_authenticate`, that indicates that the Two-Factor Authentication stage needs to
         be completed.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.MFAAuthenticate'
       responses:
@@ -25182,6 +25300,9 @@ paths:
         authenticator code (e.g. TOTP or recovery code). This is the endpoint
         related towards that flow.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.MFAAuthenticate'
       responses:
@@ -25196,6 +25317,8 @@ paths:
               examples:
                 invalid_code:
                   $ref: '#/components/examples/allauth.InvalidAuthenticatorCode'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
       operationId: allauth_auth_2fa_reauthenticate_post
   /api/auth/v1/auth/2fa/trust:
     post:
@@ -25207,7 +25330,9 @@ paths:
         `mfa_trust` flow activates after the user completes the MFA
         authentication flow, offering to skip MFA for this particular
         browser. This endpoint is used to complete the `mfa_trust` flow.
-      parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.MFATrust'
       responses:
@@ -25226,6 +25351,9 @@ paths:
       - 'Authentication: WebAuthn: Login'
       summary: Get WebAuthn credential request options for 2FA
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Returns the WebAuthn credential request options, that can be
         processed using `parseRequestOptionsFromJSON()` on the frontend. The
@@ -25240,6 +25368,9 @@ paths:
       - 'Authentication: WebAuthn: Login'
       summary: Perform 2FA using WebAuthn
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Perform Two-Factor Authentication using a WebAuthn credential.
       requestBody:
@@ -25260,6 +25391,9 @@ paths:
       - 'Authentication: WebAuthn: Login'
       summary: Get WebAuthn credential request options for reauthentication
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Returns the WebAuthn credential request options, that can be
         processed using `parseRequestOptionsFromJSON()` on the frontend. The
@@ -25268,12 +25402,17 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/allauth.WebAuthnRequestOptionsResponse'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
       operationId: allauth_auth_webauthn_reauthenticate_get
     post:
       tags:
       - 'Authentication: WebAuthn: Login'
       summary: Reauthenticate using WebAuthn
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Reauthenticate the user using a WebAuthn credential.
       requestBody:
@@ -25287,6 +25426,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/allauth.ErrorResponse'
+        '403':
+          $ref: '#/components/responses/allauth.Forbidden'
       operationId: allauth_auth_webauthn_reauthenticate_post
   /api/auth/v1/auth/webauthn/login:
     get:
@@ -25294,6 +25435,9 @@ paths:
       - 'Authentication: WebAuthn: Login'
       summary: Get WebAuthn credential request options for login
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Returns the WebAuthn credential request options, that can be
         processed using `parseRequestOptionsFromJSON()` on the frontend.
@@ -25307,6 +25451,9 @@ paths:
       - 'Authentication: WebAuthn: Login'
       summary: Login using WebAuthn
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Login using a WebAuthn credential (Passkey). Both 200 and 401 can be
         expected after a successful request.  The 401 can, for example, occur
@@ -25340,6 +25487,9 @@ paths:
       - 'Authentication: WebAuthn: Signup'
       summary: Initiate the passkey signup flow
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         You initiate the passkey signup flow by inputting (`POST`) the required properties (e.g. email)
         similar to the regular account signup, except that the `password` is to be left out.
@@ -25388,6 +25538,9 @@ paths:
       - 'Authentication: WebAuthn: Signup'
       summary: Get passkey credential request options
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Returns the WebAuthn credential request options, that can be
         processed using `parseRequestOptionsFromJSON()` on the frontend.
@@ -25407,6 +25560,9 @@ paths:
       - 'Authentication: WebAuthn: Signup'
       summary: Complete the passkey signup flow
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Complete the passkey signup flow by handing over the WebAuthn credential.
       requestBody:
@@ -25518,6 +25674,9 @@ paths:
         Requests a new login code.
         Requires `ACCOUNT_LOGIN_BY_CODE_SUPPORTS_RESEND = True`.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.StatusOK'
@@ -25537,6 +25696,9 @@ paths:
       - 'Account: Providers'
       summary: List the connected third-party provider accounts
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.ProviderAccounts'
@@ -25552,6 +25714,9 @@ paths:
         would leave the account unusable. For example, if no password was
         set up yet.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.ProviderAccount'
       responses:
@@ -25577,6 +25742,9 @@ paths:
       description: |
         Retrieves the list of email addresses of the account.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.EmailAddresses'
@@ -25597,6 +25765,9 @@ paths:
 
         In all cases, an email verification mail will be sent containing a link or code that needs to be verified.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.Email'
       responses:
@@ -25630,6 +25801,9 @@ paths:
         sending emails is rate limited, so when you send too many requests the
         email will not be sent.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.Email'
       responses:
@@ -25660,6 +25834,9 @@ paths:
         Used to change primary email address to a different one. Note that only verified email addresses
         can be marked as primary.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.MarkPrimaryEmail'
       responses:
@@ -25682,6 +25859,9 @@ paths:
       description: |
         Used to remove an email address.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.Email'
       responses:
@@ -25706,6 +25886,9 @@ paths:
         Retrieves the phone number of the account, if any. Note that while the
         endpoint returns a list of phone numbers, at most one entry is returned.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.PhoneNumbers'
@@ -25729,6 +25912,9 @@ paths:
         verification endpoint to confirm the change of the phone number by
         posting the verification code.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.Phone'
       responses:
@@ -25760,6 +25946,9 @@ paths:
       - 'Account: 2FA'
       summary: List authenticators
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.Authenticators'
@@ -25776,6 +25965,9 @@ paths:
       description: |
         Retrieve the information about the current TOTP authenticator, if any.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '404':
           $ref: '#/components/responses/allauth.TOTPAuthenticatorNotFound'
@@ -25793,6 +25985,9 @@ paths:
         application which was generated using the TOTP authenticator secret
         retrieved from the TOTP authenticator status endpoint.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.SetupTOTP'
       responses:
@@ -25820,6 +26015,9 @@ paths:
         Deactivates TOTP authentication. If the user authentication is not
         sufficiently recent, a reauthentication flow (`401`) will is presented.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.StatusOK'
@@ -25834,6 +26032,9 @@ paths:
       description: |
         List recovery codes.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.RecoveryCodes'
@@ -25847,6 +26048,9 @@ paths:
       - 'Account: 2FA'
       summary: Regenerate recovery codes
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '400':
           description: An input error occurred.
@@ -25868,6 +26072,9 @@ paths:
         Get WebAuthn credential creation options
       parameters:
       - $ref: '#/components/parameters/allauth.PasswordLess'
+      security:
+      - SessionToken: []
+      - {}
       description: |
         Returns the WebAuthn credential creation options, that can be
         processed using `parseCreationOptionsFromJSON()` on the frontend.
@@ -25889,6 +26096,9 @@ paths:
         name of the authenticator representing that credential. You can obtain
         the credentials via the "List authenticators" endpoint.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.UpdateWebAuthn'
       responses:
@@ -25903,6 +26113,9 @@ paths:
       summary: |
         Delete a WebAuthn credential
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.DeleteWebAuthn'
       responses:
@@ -25917,6 +26130,9 @@ paths:
       summary: |
         Add a WebAuthn credential
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.AddWebAuthnAuthenticator'
       responses:
@@ -25937,6 +26153,9 @@ paths:
         Retrieve information about the authentication status for the current
         session.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.Authenticated'
@@ -25952,6 +26171,9 @@ paths:
       description: |
         Logs out the user from the current session.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '401':
           $ref: '#/components/responses/allauth.Unauthenticated'
@@ -25988,6 +26210,9 @@ paths:
         signing up using a third-party provider do not have a password set. In
         that case, the current password is not required.
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.ChangePassword'
       responses:
@@ -26002,6 +26227,9 @@ paths:
       - Sessions
       summary: List sessions
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       responses:
         '200':
           $ref: '#/components/responses/allauth.Sessions'
@@ -26011,6 +26239,9 @@ paths:
       - Sessions
       summary: End one or more sessions
       parameters: []
+      security:
+      - SessionToken: []
+      - {}
       requestBody:
         $ref: '#/components/requestBodies/allauth.EndSessions'
       responses:
@@ -26189,6 +26420,9 @@ components:
             type: totp
           flows:
           - id: reauthenticate
+          - id: reauthenticate_by_code
+            recipients:
+            - email: email@domain.org
           - id: mfa_reauthenticate
         meta:
           is_authenticated: true
@@ -26558,6 +26792,13 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/allauth.RequestPassword'
+    allauth.RequestReauthenticationCode:
+      description: Request a reauthentication code.
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/allauth.RequestReauthenticationCode'
     allauth.ResetPassword:
       content:
         application/json:
@@ -26864,6 +27105,9 @@ components:
                     type: totp
                   flows:
                   - id: reauthenticate
+                  - id: reauthenticate_by_code
+                    recipients:
+                    - email: email@domain.org
                   - id: mfa_reauthenticate
                 meta:
                   is_authenticated: true
@@ -30882,6 +31126,7 @@ components:
       - provider_signup
       - provider_token
       - reauthenticate
+      - reauthenticate_by_code
       - signup
       - verify_email
       - verify_phone
@@ -46496,7 +46741,7 @@ components:
         - method
       - type: object
         title: |
-          Authenticated by confirming a code sent by email.
+          (Re)authenticated by confirming a code sent by email.
         properties:
           method:
             $ref: '#/components/schemas/Allauth.AuthenticationMethodMethodEnum'
@@ -46504,13 +46749,15 @@ components:
             $ref: '#/components/schemas/allauth.Timestamp'
           email:
             $ref: '#/components/schemas/allauth.Email'
+          reauthenticated:
+            $ref: '#/components/schemas/IsTrueEnum'
         required:
         - at
         - email
         - method
       - type: object
         title: |
-          Authenticated by confirming a code sent by phone.
+          (Re)authenticated by confirming a code sent by phone.
         properties:
           method:
             $ref: '#/components/schemas/Allauth.AuthenticationMethodMethodEnum'
@@ -46518,6 +46765,8 @@ components:
             $ref: '#/components/schemas/allauth.Timestamp'
           phone:
             $ref: '#/components/schemas/allauth.Phone'
+          reauthenticated:
+            $ref: '#/components/schemas/IsTrueEnum'
         required:
         - at
         - method
@@ -46816,6 +47065,12 @@ components:
           description: Matches `settings.MFA_SUPPORTED_TYPES`.
           items:
             $ref: '#/components/schemas/allauth.AuthenticatorType'
+        recipients:
+          type: array
+          description: |
+            Verified destinations that can receive a reauthentication code.
+          items:
+            $ref: '#/components/schemas/allauth.ReauthenticationCodeRecipient'
       required:
       - id
     allauth.ForbiddenResponse:
@@ -47096,6 +47351,24 @@ components:
           $ref: '#/components/schemas/allauth.Password'
       required:
       - password
+    allauth.ReauthenticationCodeRecipient:
+      oneOf:
+      - title: Email recipient
+        type: object
+        properties:
+          email:
+            $ref: '#/components/schemas/allauth.Email'
+        required:
+        - email
+        additionalProperties: false
+      - title: Phone recipient
+        type: object
+        properties:
+          phone:
+            $ref: '#/components/schemas/allauth.Phone'
+        required:
+        - phone
+        additionalProperties: false
     allauth.ReauthenticationRequired:
       properties:
         flows:
@@ -47181,6 +47454,25 @@ components:
           $ref: '#/components/schemas/allauth.Email'
       required:
       - email
+    allauth.RequestReauthenticationCode:
+      type: object
+      oneOf:
+      - title: Request reauthentication code by phone
+        type: object
+        properties:
+          phone:
+            $ref: '#/components/schemas/allauth.Phone'
+        required:
+        - phone
+        additionalProperties: false
+      - title: Request reauthentication code by email
+        type: object
+        properties:
+          email:
+            $ref: '#/components/schemas/allauth.Email'
+        required:
+        - email
+        additionalProperties: false
     allauth.ResetPassword:
       type: object
       properties:
@@ -47411,6 +47703,11 @@ components:
       required:
       - request_options
   securitySchemes:
+    allauth.SessionToken:
+      type: apiKey
+      in: header
+      name: X-Session-Token
+      description: Session token. Only needed when `client` is equal to `app`.
     basicAuth:
       type: http
       scheme: basic

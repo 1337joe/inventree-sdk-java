@@ -22,6 +22,9 @@ public class TestAuthenticationAccountApi extends TestApi {
         api.allauthAuthLoginPost(null);
         api.allauthAuthPhoneVerifyPost(null);
         api.allauthAuthPhoneVerifyResendPost();
+        api.allauthAuthReauthenticateCodeConfirmPost(null);
+        api.allauthAuthReauthenticateCodeRequestPost(null);
+        api.allauthAuthReauthenticateCodeResendPost();
         api.allauthAuthReauthenticatePost(null);
         api.allauthAuthSignupPost(null);
     }
