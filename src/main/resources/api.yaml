@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '601'
+  version: '602'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -7510,7 +7510,12 @@ paths:
   /api/importer/session/{id}/accept_rows/:
     post:
       operationId: importer_session_accept_rows_create
-      description: API endpoint to accept the rows for a DataImportSession.
+      description: |-
+        API endpoint to accept the rows for a DataImportSession.
+
+        The provided rows are validated, and then imported by the background worker.
+        The response is a DataOutput object, which can be used to monitor the
+        progress of the import task.
       parameters:
       - in: path
         name: id
