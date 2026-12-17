@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '600'
+  version: '601'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -31019,6 +31019,10 @@ components:
           description: Indicates if the setting is overridden by an environment variable
           readOnly: true
           title: Override
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -31042,6 +31046,7 @@ components:
       - model_filters
       - name
       - pk
+      - protected
       - read_only
       - typ
       - type
@@ -32106,6 +32111,10 @@ components:
         required:
           type: boolean
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -32134,6 +32143,7 @@ components:
       - model_filters
       - name
       - pk
+      - protected
       - required
       - typ
       - type
@@ -37133,6 +37143,10 @@ components:
           description: Indicates if the setting is overridden by an environment variable
           readOnly: true
           title: Override
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -37447,6 +37461,10 @@ components:
         required:
           type: boolean
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -38675,6 +38693,10 @@ components:
         required:
           type: boolean
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -38754,6 +38776,10 @@ components:
         required:
           type: boolean
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -41563,6 +41589,10 @@ components:
         typ:
           type: string
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -41828,6 +41858,10 @@ components:
         required:
           type: boolean
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -41860,6 +41894,7 @@ components:
       - name
       - pk
       - plugin
+      - protected
       - read_only
       - required
       - typ
@@ -41959,6 +41994,10 @@ components:
         required:
           type: boolean
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -41990,6 +42029,7 @@ components:
       - name
       - pk
       - plugin
+      - protected
       - required
       - typ
       - type
@@ -46560,6 +46600,10 @@ components:
         typ:
           type: string
           readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+          description: Indicates if the value of this setting is hidden
         confirm:
           type: boolean
           readOnly: true
@@ -46583,6 +46627,7 @@ components:
       - model_filters
       - name
       - pk
+      - protected
       - typ
       - type
       - units
