@@ -362,7 +362,7 @@ public class TestBuildApi extends TestApi {
 
         PaginatedBuildLineList actual =
                 api.buildLineList(limit, null, null, null, null, null, null, null, null, null, null,
-                        null, offset, null, null, null, null, null, null, null, null, null);
+                        null, null, offset, null, null, null, null, null, null, null, null, null, null);
         assertEquals(expectedList.size(), actual.getCount(), "Incorrect total build line count");
         List<BuildLine> actualList = actual.getResults();
 
@@ -384,7 +384,7 @@ public class TestBuildApi extends TestApi {
     @ParameterizedTest
     @CsvSource({"410"})
     void buildLineRetrieve(int pk) throws ApiException {
-        BuildLine actual = api.buildLineRetrieve(pk, null, null, null, null, null);
+        BuildLine actual = api.buildLineRetrieve(pk, null, null, null, null, null, null);
         JsonObject expected = InventreeDemoDataset.getObjects(Model.BUILD_LINE, pk).get(0);
         assertBuildLineEquals(expected, actual);
 

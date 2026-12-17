@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '599'
+  version: '600'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -1845,6 +1845,11 @@ paths:
         schema:
           type: boolean
         description: Has Pricing
+      - in: query
+        name: has_substitutes
+        schema:
+          type: boolean
+        description: Has Substitutes
       - in: query
         name: inherited
         schema:
@@ -3797,6 +3802,11 @@ paths:
         schema:
           type: boolean
         description: Consumed
+      - in: query
+        name: has_substitutes
+        schema:
+          type: boolean
+        description: Has Substitutes
       - name: limit
         required: true
         in: query
@@ -3882,6 +3892,13 @@ paths:
           bom_item__sub_part__description, bom_item__sub_part__name.'
         schema:
           type: string
+      - in: query
+        name: substitutes
+        schema:
+          type: boolean
+          default: false
+        description: Include substitute parts for the BOM item linked to this build
+          line.
       - in: query
         name: testable
         schema:
@@ -3981,6 +3998,13 @@ paths:
           default: false
         description: Include detailed information about the specific part being built
           or consumed in this build line.
+      - in: query
+        name: substitutes
+        schema:
+          type: boolean
+          default: false
+        description: Include substitute parts for the BOM item linked to this build
+          line.
       tags:
       - build
       security:
@@ -29143,6 +29167,12 @@ components:
           type: number
           format: double
           readOnly: true
+        substitutes:
+          type: array
+          items:
+            $ref: '#/components/schemas/BomItemSubstitute'
+          readOnly: true
+          nullable: true
         bom_item_detail:
           allOf:
           - $ref: '#/components/schemas/BomItem'
@@ -36477,6 +36507,12 @@ components:
           type: number
           format: double
           readOnly: true
+        substitutes:
+          type: array
+          items:
+            $ref: '#/components/schemas/BomItemSubstitute'
+          readOnly: true
+          nullable: true
         bom_item_detail:
           allOf:
           - $ref: '#/components/schemas/BomItem'
