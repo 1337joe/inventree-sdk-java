@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: InvenTree API
-  version: '603'
+  version: '604'
   description: API for InvenTree - the intuitive open source inventory management
     system
   license:
@@ -317,6 +317,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:view:admin
       responses:
         '200':
@@ -347,6 +348,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:add:admin
       responses:
         '201':
@@ -373,6 +375,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:view:admin
       responses:
         '200':
@@ -410,6 +413,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:change:admin
       responses:
         '200':
@@ -446,6 +450,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:change:admin
       responses:
         '200':
@@ -474,6 +479,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:delete:admin
       responses:
         '204':
@@ -496,6 +502,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:add:admin
       responses:
         '200':
@@ -603,6 +610,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:view:admin
       responses:
         '200':
@@ -633,6 +641,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:add:admin
       responses:
         '201':
@@ -659,6 +668,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:view:admin
       responses:
         '200':
@@ -696,6 +706,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:change:admin
       responses:
         '200':
@@ -732,6 +743,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:change:admin
       responses:
         '200':
@@ -757,6 +769,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
+        - a:staff
         - r:delete:admin
       responses:
         '204':
@@ -1181,7 +1194,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:read
+        - a:staff
       responses:
         '200':
           content:
@@ -1259,7 +1272,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:read
+        - a:staff
       responses:
         '200':
           content:
@@ -1281,7 +1294,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '204':
           description: No response body
@@ -1321,7 +1334,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:read
+        - a:staff
       responses:
         '200':
           content:
@@ -1343,7 +1356,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '204':
           description: No response body
@@ -1404,7 +1417,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:read
+        - a:staff
       responses:
         '200':
           content:
@@ -5968,7 +5981,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '200':
           description: No response body
@@ -6179,7 +6192,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:read
+        - a:staff
       responses:
         '200':
           content:
@@ -6202,7 +6215,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '204':
           description: No response body
@@ -6236,7 +6249,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:read
+        - a:staff
       responses:
         '200':
           content:
@@ -6272,7 +6285,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '200':
           content:
@@ -6308,7 +6321,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '200':
           content:
@@ -6333,7 +6346,7 @@ paths:
       - basicAuth: []
       - cookieAuth: []
       - oauth2:
-        - g:write
+        - a:staff
       responses:
         '204':
           description: No response body
@@ -40510,8 +40523,9 @@ components:
           maxLength: 191
         secret:
           type: string
-          title: Secret key
-          description: API secret, client secret, or consumer secret
+          writeOnly: true
+          description: Client secret for the identity provider - leave blank to keep
+            the existing secret
           maxLength: 191
         settings: {}
     PatchedStockItem:
@@ -44598,8 +44612,9 @@ components:
           maxLength: 191
         secret:
           type: string
-          title: Secret key
-          description: API secret, client secret, or consumer secret
+          writeOnly: true
+          description: Client secret for the identity provider - leave blank to keep
+            the existing secret
           maxLength: 191
         settings: {}
       required:
